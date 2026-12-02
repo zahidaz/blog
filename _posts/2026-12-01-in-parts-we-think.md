@@ -35,7 +35,7 @@ Then we reason about a collection of parts, and the inside of each one is opaque
 
 You find the parts as you go. The model produces, a person reasons about it and suggests changes, and after a few rounds the boundaries are clear. The important thing is how that ends: a person owns the output and understands how it works.
 
-You need more than one person for a decent-sized project, and even one person has to focus on one aspect of it. So each of us holds a few parts completely, and we share the contracts between them. It is like construction. Labour and decisions are well defined. The architect lays no bricks and still answers for the building. The model is the labour. The decisions are ours.
+You need more than one person for an extensive project, and even one person has to focus on one aspect of it. So each of us holds a few parts completely, and we share the contracts between them. It is like construction. Labour and decisions are well defined. The architect lays no bricks and still answers for the building. The model is the labour. The decisions are ours.
 
 ## Where the thinking went
 
