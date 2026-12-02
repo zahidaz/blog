@@ -1,5 +1,5 @@
 ---
-title: "We Think in Parts Now"
+title: "In Parts We Think"
 date: 2026-12-01
 categories: [AI, Engineering]
 tags: [ai, llm, software-engineering, architecture, testing, interfaces]
