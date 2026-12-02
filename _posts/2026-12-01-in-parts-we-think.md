@@ -1,40 +1,41 @@
 ---
 title: "In Parts We Think"
+description: "On building complex systems when you no longer write the code."
 date: 2026-12-01
 categories: [AI, Engineering]
 tags: [ai, llm, software-engineering, architecture, testing, interfaces]
 ---
 
-I built a backend service with a model doing most of the writing. For a while it went well. Then the project grew to a size where the model lost sight of the whole, and I discovered that I had lost it too.
+We no longer write the code. A model writes it, quickly and in quantity, and for a while that feels as though the whole job has become easier.
 
-I could not picture the system and its components well enough to say where the bottlenecks were. When something blocked progress, whether performance, the data model, a library it had chosen, or the design itself, the model would tell me, with complete confidence, that there was no way around it, and I had no basis for disagreeing. There were things in my own project that I did not know existed, because the model had added them unasked: extra endpoints, caching and retry layers, fallbacks that hid errors, configuration nobody needed. My vision of the system and the model's had come apart, and only one of them was written down in code.
+I learned otherwise on a backend service. The project grew to a size where the model lost sight of the whole, and I discovered that I had lost it too. I could not picture the components well enough to say where the bottlenecks were. When something blocked progress, whether performance, the data model, a library it had chosen, or the design itself, the model told me with complete confidence that there was no way around it, and I had no basis for disagreeing.
 
-## What I could no longer answer
+There were things in my own project that I did not know existed, because the model had added them unasked: extra endpoints, caching and retry layers, fallbacks that hid errors, configuration nobody needed. My vision of the system and the model's had come apart, and only one of them was written down in code.
 
-The questions I could not answer were ordinary ones. Is the design the model chose the best available, or would a simpler architecture have done better? If I want to move the system from where it is to somewhere else, what has to move with it? I was being asked to trust results I had no way to judge.
+## Working code, working result
 
-A more capable model would not have helped. Capability raises how much can be built; it does nothing to raise how much a person can hold in their head, and judging a decision, whether technical or commercial, requires holding the relevant part of the system there. Past a certain size, a view of the whole becomes too vague for anyone outside the work to reason about.
+Writing code used to be how an engineer came to understand a system. Take the writing away and the understanding goes with it, unless something replaces it. Without it I could not answer ordinary questions. Was the model's design the best available, or would a simpler architecture have done better? If I wanted to move the system somewhere else, what had to move with it?
 
-## What a passing test means
+The tests did not help, because the tests were the model's beliefs. It wrote the code, wrote down what it believed the code should do, and confirmed that the two agreed. A test of that kind shows that the code works, or that code which used to work still does. Whether working code amounts to a working result is a separate question, and only someone who knows what the result was supposed to be can answer it.
 
-The tests did not rescue me, because the tests were the model's beliefs. It wrote the code, then wrote down what it believed the code should do, then confirmed that the two agreed. I did not know what it meant for one of those tests to pass or fail.
+A more capable model leaves this problem where it is. Capability raises how much can be built; it does nothing to raise how much a person can hold in their head.
 
-A test of that kind checks that the code works now, or that code which used to work still does. It cannot tell me whether working code amounts to a working result, which is the thing I care about. That judgement needs someone who knows what the result was supposed to be.
+## In parts
 
-## Thinking in parts
+So we changed where the thinking happens. We divide the system into parts, and we think in those.
 
-What we do now is different. We don't write code anymore; we think in parts. We divide the system into pieces small enough that one person can reason about each of them through and through. Then we reason about a collection of parts, treating the inside of each as opaque. The test of a part is whether it could be swapped for another without touching the rest.
+A part is small enough that one person can reason about it through and through: why it exists, what it accepts, what it returns, what it promises. The test we use is whether it could be swapped for another without touching the rest. If it can, its boundary is real. If swapping it would disturb its neighbours, it is still tangled into them and has to be cut again.
 
-The engineer can leave the code and the choice of algorithm to the model. What stays with the engineer is knowing why each part is needed and how it should interact with the others: what it accepts, what it returns, what it promises. No decent-sized project fits in one head, so several people each hold a few parts completely, and what they share is the contracts between them.
+Once the parts are sound, we reason about collections of them, and the inside of each becomes opaque. To think about the system I need each part's contract and nothing more of it. The model can write and rewrite the inside as often as it likes, and choose whatever algorithm it likes, so long as the contract holds.
 
-## Architects and builders
+## How the parts are found
 
-Engineering starts to look like architecture, or like construction more generally, where labour and decisions are clearly separated. The architect lays no bricks and is still answerable for the building. The separation works because everyone knows which choices belong to whom.
+The parts are found through discovery. The model produces something, a person reasons about what it produced and asks for changes, and the boundaries become clear over several rounds. What matters is where that loop ends: with a person who owns the output and understands how it works.
 
-Software built with models needs the same clarity. The model supplies the labour. The decisions about what the parts are, what each one is for, and how they meet remain with people, who arrive at them through discovery: the model produces, a person reasons about what it produced and asks for changes, and in the end that person owns the output and understands how it works.
+No decent-sized system fits in one head, so the ownership is shared. Each of us holds a few parts completely, and what we hold in common is the contracts between them. It is close to how buildings get made, where labour and decisions are clearly separated and the architect, who lays no bricks, is still answerable for the structure. The model supplies the labour. The decisions about what the parts are and how they meet stay with us.
 
-## Understand the contracts
+## Where the thinking went
 
-If there is one thing I would pass on, it is this: understand the contracts and interfaces of your system, even if you never read what is behind them. A project past its proof of concept can only be changed by someone who can predict what a change will disturb, and the interfaces are where that prediction is made.
+The thinking that used to happen in code now happens in parts and in the contracts between them. If I could pass on one habit, it would be to understand the contracts and interfaces of your system even if you never read what is behind them, because that is where you predict what a change will disturb.
 
-The model will build whatever it is asked to build, and it will build more than it was asked. Keeping your own picture of the system is how you notice when its picture has drifted from yours.
+The model will build whatever it is asked to build, and more than it was asked. Keeping our own picture of the system, part by part, is how we notice when its picture has drifted from ours.
