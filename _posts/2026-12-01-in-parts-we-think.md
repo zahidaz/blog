@@ -2,6 +2,9 @@
 title: "In Parts We Think"
 description: "On building complex systems when you no longer write the code."
 date: 2026-12-01
+image:
+  path: /assets/img/posts/in-parts-we-think.png
+  alt: "In Parts We Think: connected parts around a single highlighted one"
 categories: [AI, Engineering]
 tags: [ai, llm, software-engineering, architecture, testing, interfaces]
 ---
