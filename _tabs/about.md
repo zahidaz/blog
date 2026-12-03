@@ -4,7 +4,7 @@ icon: fas fa-info-circle
 order: 4
 ---
 
-# About Zahid
+# About Me
 
 I am a security engineer. I take systems apart to see what they really do, build detections for the things that misbehave, and write the tools I wish I had while doing it.
 
@@ -27,10 +27,10 @@ This blog is where I write down what I figure out: reverse engineering, malware 
 - [reFrida](https://github.com/zahidaz/refrida) -- a browser IDE for Frida.
 - [HTTPOnFire](https://github.com/zahidaz/HTTPOnFire) -- an HTTP server for Android apps, built on Ktor.
 - [Trouser](https://github.com/zahidaz/trouser) -- a macOS browser that AI agents drive while you supervise.
-- AppLab -- an Android app that shows what the apps on your phone can do, without passing judgment on them.
 
 ## Publications
 
+- [Operation NoVoice: Rootkit Tells No Tales](https://www.mcafee.com/blogs/other-blogs/mcafee-labs/new-research-operation-novoice-rootkit-malware-android/) (2026)
 - [Mobile App Development Frameworks: A Security Perspective](/assets/papers/Mobile-App-Development-Frameworks-a-security-perspective.pdf) (2025)
 - [Authentication Protocols and Tokens: Mapping the Landscape](/assets/papers/Authentication-Protocols-and-Tokens-Mapping-the-Landscape.pdf) (2024)
 
